@@ -1,0 +1,22 @@
+title: SQL Injection Pattern in Query String
+id: 2c7d9e1a-5f4b-4c8d-a2e3-6b7c8d9e0f1a
+status: experimental
+description: Detects common SQL injection patterns in the URL query string, including the URL-encoded single quote (%27).
+references:
+  - https://attack.mitre.org/techniques/T1190/
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query:
+      - '*union*select*'
+      - '*drop*table*'
+      - '*%27*'
+  condition: selection
+falsepositives:
+  - Searches that contain an apostrophe, such as a surname like O'Brien
+  - Authorised security testing
+level: medium
+tags:
+  - attack.initial-access
+  - attack.t1190

@@ -1,0 +1,2 @@
+# Export your Kibana dashboard here:
+# Kibana -> Stack Management -> Saved Objects -> export as kibana-export.ndjson

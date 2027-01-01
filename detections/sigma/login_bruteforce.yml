@@ -1,0 +1,41 @@
+title: Web Login Attempt
+id: 4e9f1b2c-7a6d-4e2f-b3c4-8d9e0f1a2b3c
+name: web_login_attempt
+status: experimental
+description: Matches a single login request to Juice Shop. Used by the correlation rule below.
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: POST
+    cs-uri-stem|contains: '/rest/user/login'
+  condition: selection
+falsepositives:
+  - Every normal login
+level: informational
+tags:
+  - attack.credential-access
+  - attack.t1110
+---
+title: Web Login Brute Force
+id: 91c4e0d7-6b2f-4d58-a3e9-7f10b5c8d264
+status: experimental
+description: Detects many login attempts from one source IP.
+references:
+  - https://attack.mitre.org/techniques/T1110/
+correlation:
+  type: event_count
+  rules:
+    - web_login_attempt
+  group-by:
+    - c-ip
+  timespan: 1h
+  condition:
+    gte: 10
+falsepositives:
+  - Many users behind one shared IP address
+  - Load testing
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1110

@@ -1,0 +1,23 @@
+# Uses Filebeat's built-in nginx module, which parses the access log into
+# ECS fields (source.ip, http.response.status_code, url.original,
+# http.request.method, user_agent.original). Those field names are what the
+# Python detections and the Kibana dashboard query.
+
+filebeat.modules:
+  - module: nginx
+    access:
+      enabled: true
+      var.paths: ["/var/log/nginx/lab_access.log"]
+
+filebeat.config.modules:
+  reload.enabled: false
+
+setup.ilm.enabled: false
+setup.template.settings:
+  index.number_of_shards: 1
+
+setup.kibana:
+  host: "http://kibana:5601"
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]

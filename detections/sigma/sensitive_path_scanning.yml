@@ -1,0 +1,52 @@
+title: Request to a Sensitive Path
+id: 8a1f2b4c-1d3e-4a5b-9c6d-0e1f2a3b4c5d
+name: sensitive_path_request
+status: experimental
+description: Detects a request for a file or path that a normal visitor has no reason to ask for, such as version control data, environment files, backups or admin pages.
+references:
+  - https://attack.mitre.org/techniques/T1595/003/
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-stem|contains:
+      - '/.git'
+      - '/.env'
+      - 'wp-login'
+      - 'phpmyadmin'
+      - 'admin.php'
+      - 'backup'
+      - '.bak'
+      - '.sql'
+      - 'server-status'
+      - '.zip'
+  condition: selection
+falsepositives:
+  - Authorised vulnerability scans
+  - Sites that offer .zip downloads or run WordPress or phpMyAdmin
+level: low
+tags:
+  - attack.reconnaissance
+  - attack.t1595.003
+---
+title: Sensitive Path Scanning
+id: 5d0b7c1e-3a92-4f6e-8b17-c2d94e6fa301
+status: experimental
+description: Detects one source IP requesting several sensitive paths, whatever status code the server returns.
+references:
+  - https://attack.mitre.org/techniques/T1595/003/
+correlation:
+  type: event_count
+  rules:
+    - sensitive_path_request
+  group-by:
+    - c-ip
+  timespan: 1h
+  condition:
+    gte: 5
+falsepositives:
+  - Authorised vulnerability scans
+level: medium
+tags:
+  - attack.reconnaissance
+  - attack.t1595.003
