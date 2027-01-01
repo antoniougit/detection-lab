@@ -43,17 +43,6 @@ flowchart LR
 The script looks at the last hour of logs. Result after one run of the attack
 script:
 
-```
-== Sensitive-path scanning ==
-  ALERT  172.18.0.1       9 suspicious requests
-
-== SQL injection attempts ==
-  ALERT  172.18.0.1       4 matching requests
-
-== Login brute force ==
-  ALERT  172.18.0.1       15 login attempts
-```
-
 ![Script output with all three alerts](screenshots/alerts.png)
 
 The Sigma rules document the logic in a portable format. In this lab, the
